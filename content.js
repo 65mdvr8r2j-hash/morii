@@ -1,5 +1,6 @@
 // Owner-supplied contact links and model-specific Drive galleries.
 // Galleries use {src, thumbnail, alt, caption}; full images load when opened.
+// prices: owner-confirmed THB totals for 1/2/3 days; extraDay is per day from day 4. null means not provided.
 window.MORII = {
   "name": "morii",
   "preview": false,
@@ -24,7 +25,7 @@ window.MORII = {
       "family": "IXY",
       "image": "assets/ixy-930.jpg",
       "color": "#ede6ee",
-      "note": "พากล้องตัวโปรดไปเก็บวันดี ๆ",
+      "note": "",
       "source": "https://global.canon/en/c-museum/product/dcc580.html",
       "samples": [
         {
@@ -302,10 +303,107 @@ window.MORII = {
           "thumbnail": "assets/gallery/ixy-930/d9b855497fa14c32-thumb.webp",
           "alt": "ภาพจากกล้อง Canon IXY 930 IS ภาพที่ 46",
           "caption": "ภาพที่ 46"
+        },
+        {
+          "src": "assets/gallery/ixy-930/8c1d0fab291ca296.webp",
+          "thumbnail": "assets/gallery/ixy-930/8c1d0fab291ca296-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXY 930 IS ภาพที่ 47",
+          "caption": "ภาพที่ 47"
+        },
+        {
+          "src": "assets/gallery/ixy-930/aa298e9f401966ce.webp",
+          "thumbnail": "assets/gallery/ixy-930/aa298e9f401966ce-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXY 930 IS ภาพที่ 48",
+          "caption": "ภาพที่ 48"
+        },
+        {
+          "src": "assets/gallery/ixy-930/9713efe6fc2649a9.webp",
+          "thumbnail": "assets/gallery/ixy-930/9713efe6fc2649a9-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXY 930 IS ภาพที่ 49",
+          "caption": "ภาพที่ 49"
+        },
+        {
+          "src": "assets/gallery/ixy-930/664cfd5cf4e54d72.webp",
+          "thumbnail": "assets/gallery/ixy-930/664cfd5cf4e54d72-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXY 930 IS ภาพที่ 50",
+          "caption": "ภาพที่ 50"
+        },
+        {
+          "src": "assets/gallery/ixy-930/f0e0b1d628c9f071.webp",
+          "thumbnail": "assets/gallery/ixy-930/f0e0b1d628c9f071-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXY 930 IS ภาพที่ 51",
+          "caption": "ภาพที่ 51"
+        },
+        {
+          "src": "assets/gallery/ixy-930/2a4091d155fea2cf.webp",
+          "thumbnail": "assets/gallery/ixy-930/2a4091d155fea2cf-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXY 930 IS ภาพที่ 52",
+          "caption": "ภาพที่ 52"
+        },
+        {
+          "src": "assets/gallery/ixy-930/dc701500ec62be5b.webp",
+          "thumbnail": "assets/gallery/ixy-930/dc701500ec62be5b-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXY 930 IS ภาพที่ 53",
+          "caption": "ภาพที่ 53"
+        },
+        {
+          "src": "assets/gallery/ixy-930/7a6844e25fc51904.webp",
+          "thumbnail": "assets/gallery/ixy-930/7a6844e25fc51904-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXY 930 IS ภาพที่ 54",
+          "caption": "ภาพที่ 54"
+        },
+        {
+          "src": "assets/gallery/ixy-930/bb6f227eea0faf74.webp",
+          "thumbnail": "assets/gallery/ixy-930/bb6f227eea0faf74-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXY 930 IS ภาพที่ 55",
+          "caption": "ภาพที่ 55"
+        },
+        {
+          "src": "assets/gallery/ixy-930/1c41ff982acdf5b9.webp",
+          "thumbnail": "assets/gallery/ixy-930/1c41ff982acdf5b9-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXY 930 IS ภาพที่ 56",
+          "caption": "ภาพที่ 56"
+        },
+        {
+          "src": "assets/gallery/ixy-930/6d7bb89d13ebbc78.webp",
+          "thumbnail": "assets/gallery/ixy-930/6d7bb89d13ebbc78-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXY 930 IS ภาพที่ 57",
+          "caption": "ภาพที่ 57"
+        },
+        {
+          "src": "assets/gallery/ixy-930/c9194822bbcdd6fe.webp",
+          "thumbnail": "assets/gallery/ixy-930/c9194822bbcdd6fe-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXY 930 IS ภาพที่ 58",
+          "caption": "ภาพที่ 58"
+        },
+        {
+          "src": "assets/gallery/ixy-930/e9b9763723c52cfe.webp",
+          "thumbnail": "assets/gallery/ixy-930/e9b9763723c52cfe-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXY 930 IS ภาพที่ 59",
+          "caption": "ภาพที่ 59"
+        },
+        {
+          "src": "assets/gallery/ixy-930/1caebafccfc47120.webp",
+          "thumbnail": "assets/gallery/ixy-930/1caebafccfc47120-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXY 930 IS ภาพที่ 60",
+          "caption": "ภาพที่ 60"
+        },
+        {
+          "src": "assets/gallery/ixy-930/927b17783b8b8272.webp",
+          "thumbnail": "assets/gallery/ixy-930/927b17783b8b8272-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXY 930 IS ภาพที่ 61",
+          "caption": "ภาพที่ 61"
         }
       ],
       "reviews": [],
-      "albumUrl": "https://drive.google.com/drive/folders/1eeCTIh_-qXwpaAVDtvSARpNIt8YFCj7s"
+      "albumUrl": "https://drive.google.com/drive/folders/1eeCTIh_-qXwpaAVDtvSARpNIt8YFCj7s",
+      "prices": {
+        "oneDay": 250,
+        "twoDays": 420,
+        "threeDays": 550,
+        "extraDay": 110
+      },
+      "popularityRank": 1
     },
     {
       "id": "ixy-920",
@@ -313,7 +411,7 @@ window.MORII = {
       "family": "IXY",
       "image": "assets/ixy-920.jpg",
       "color": "#f0e9db",
-      "note": "กล้องหนึ่งตัว กับความทรงจำอีกมากมาย",
+      "note": "",
       "source": "https://global.canon/en/c-museum/product/dcc564.html",
       "samples": [
         {
@@ -516,7 +614,14 @@ window.MORII = {
         }
       ],
       "reviews": [],
-      "albumUrl": "https://drive.google.com/drive/folders/1JjWDLAFR5i1WPEDA_PcN0-ynuGzLm9Yr"
+      "albumUrl": "https://drive.google.com/drive/folders/1JjWDLAFR5i1WPEDA_PcN0-ynuGzLm9Yr",
+      "prices": {
+        "oneDay": 220,
+        "twoDays": 360,
+        "threeDays": 490,
+        "extraDay": 100
+      },
+      "popularityRank": 4
     },
     {
       "id": "ixy-910",
@@ -524,7 +629,7 @@ window.MORII = {
       "family": "IXY",
       "image": "assets/ixy-910.jpg",
       "color": "#e7eae1",
-      "note": "เติมรูปใหม่ให้กับอัลบั้มของเธอ",
+      "note": "",
       "source": "https://global.canon/en/c-museum/product/dcc550.html",
       "samples": [
         {
@@ -676,10 +781,35 @@ window.MORII = {
           "thumbnail": "assets/gallery/ixy-910/b69ea68ad4023efe-thumb.webp",
           "alt": "ภาพจากกล้อง Canon IXY 910 IS ภาพที่ 25",
           "caption": "ภาพที่ 25"
+        },
+        {
+          "src": "assets/gallery/ixy-910/b259d0c3f5a5882d.webp",
+          "thumbnail": "assets/gallery/ixy-910/b259d0c3f5a5882d-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXY 910 IS ภาพที่ 26",
+          "caption": "ภาพที่ 26"
+        },
+        {
+          "src": "assets/gallery/ixy-910/7a892eb29ca16ac5.webp",
+          "thumbnail": "assets/gallery/ixy-910/7a892eb29ca16ac5-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXY 910 IS ภาพที่ 27",
+          "caption": "ภาพที่ 27"
+        },
+        {
+          "src": "assets/gallery/ixy-910/aaaaa8bba9fd4fe3.webp",
+          "thumbnail": "assets/gallery/ixy-910/aaaaa8bba9fd4fe3-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXY 910 IS ภาพที่ 28",
+          "caption": "ภาพที่ 28"
         }
       ],
       "reviews": [],
-      "albumUrl": "https://drive.google.com/drive/folders/1PNfCt9Mx_IpdK276E3XKFXcBb2N69wGP"
+      "albumUrl": "https://drive.google.com/drive/folders/1PNfCt9Mx_IpdK276E3XKFXcBb2N69wGP",
+      "prices": {
+        "oneDay": 220,
+        "twoDays": 360,
+        "threeDays": 490,
+        "extraDay": 100
+      },
+      "popularityRank": 7
     },
     {
       "id": "ixy-900",
@@ -687,7 +817,7 @@ window.MORII = {
       "family": "IXY",
       "image": "assets/ixy-900.jpg",
       "color": "#eee6df",
-      "note": "ให้วันธรรมดามีรูปที่อยากเก็บไว้",
+      "note": "",
       "source": "https://global.canon/en/c-museum/product/dcc534.html",
       "samples": [
         {
@@ -815,10 +945,53 @@ window.MORII = {
           "thumbnail": "assets/gallery/ixy-900/efd3480cd9e2ce31-thumb.webp",
           "alt": "ภาพจากกล้อง Canon IXY 900 IS ภาพที่ 21",
           "caption": "ภาพที่ 21"
+        },
+        {
+          "src": "assets/gallery/ixy-900/6cf770f362cf0112.webp",
+          "thumbnail": "assets/gallery/ixy-900/6cf770f362cf0112-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXY 900 IS ภาพที่ 22",
+          "caption": "ภาพที่ 22"
+        },
+        {
+          "src": "assets/gallery/ixy-900/fc83d83fe3ee56fd.webp",
+          "thumbnail": "assets/gallery/ixy-900/fc83d83fe3ee56fd-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXY 900 IS ภาพที่ 23",
+          "caption": "ภาพที่ 23"
+        },
+        {
+          "src": "assets/gallery/ixy-900/49103f667ddf268d.webp",
+          "thumbnail": "assets/gallery/ixy-900/49103f667ddf268d-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXY 900 IS ภาพที่ 24",
+          "caption": "ภาพที่ 24"
+        },
+        {
+          "src": "assets/gallery/ixy-900/676779a3a0d33743.webp",
+          "thumbnail": "assets/gallery/ixy-900/676779a3a0d33743-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXY 900 IS ภาพที่ 25",
+          "caption": "ภาพที่ 25"
+        },
+        {
+          "src": "assets/gallery/ixy-900/0a0e06d9718b8b20.webp",
+          "thumbnail": "assets/gallery/ixy-900/0a0e06d9718b8b20-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXY 900 IS ภาพที่ 26",
+          "caption": "ภาพที่ 26"
+        },
+        {
+          "src": "assets/gallery/ixy-900/59aafbfe161a937e.webp",
+          "thumbnail": "assets/gallery/ixy-900/59aafbfe161a937e-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXY 900 IS ภาพที่ 27",
+          "caption": "ภาพที่ 27"
         }
       ],
       "reviews": [],
-      "albumUrl": "https://drive.google.com/drive/folders/1kKpmQtAegLfQG0X1xyXcS1pent_aYe2i"
+      "albumUrl": "https://drive.google.com/drive/folders/1kKpmQtAegLfQG0X1xyXcS1pent_aYe2i",
+      "prices": {
+        "oneDay": 220,
+        "twoDays": 360,
+        "threeDays": 490,
+        "extraDay": 100
+      },
+      "popularityRank": 6
     },
     {
       "id": "ixy-31s",
@@ -826,7 +999,7 @@ window.MORII = {
       "family": "IXY",
       "image": "assets/ixy-31s.jpg",
       "color": "#f4e6dc",
-      "note": "เลือกกล้องคู่ใจสำหรับทริปถัดไป",
+      "note": "",
       "source": "https://global.canon/en/c-museum/product/dcc603.html",
       "samples": [
         {
@@ -915,7 +1088,14 @@ window.MORII = {
         }
       ],
       "reviews": [],
-      "albumUrl": "https://drive.google.com/drive/folders/1BMWfYPq96773qSL4LvgxCurG8rDhYFXW"
+      "albumUrl": "https://drive.google.com/drive/folders/1BMWfYPq96773qSL4LvgxCurG8rDhYFXW",
+      "prices": {
+        "oneDay": 280,
+        "twoDays": 470,
+        "threeDays": 600,
+        "extraDay": 110
+      },
+      "popularityRank": 9
     },
     {
       "id": "ixy-600f",
@@ -923,7 +1103,7 @@ window.MORII = {
       "family": "IXY",
       "image": "assets/ixy-600f.jpg",
       "color": "#e9e4ee",
-      "note": "เก็บโมเมนต์เล็ก ๆ ที่ไม่อยากลืม",
+      "note": "",
       "source": "https://global.canon/en/c-museum/product/dcc608.html",
       "samples": [
         {
@@ -1018,7 +1198,14 @@ window.MORII = {
         }
       ],
       "reviews": [],
-      "albumUrl": "https://drive.google.com/drive/folders/1RlxADXHZSzbNqBqgt-HPqyePqpW-cczJ"
+      "albumUrl": "https://drive.google.com/drive/folders/1RlxADXHZSzbNqBqgt-HPqyePqpW-cczJ",
+      "prices": {
+        "oneDay": 220,
+        "twoDays": 360,
+        "threeDays": 490,
+        "extraDay": 100
+      },
+      "popularityRank": 11
     },
     {
       "id": "ixy-510",
@@ -1026,7 +1213,7 @@ window.MORII = {
       "family": "IXY",
       "image": "assets/ixy-510.jpg",
       "color": "#e6e9ed",
-      "note": "เจอมุมที่ชอบ แล้วกดชัตเตอร์ได้เลย",
+      "note": "",
       "source": "https://global.canon/ja/c-museum/product/dcc568.html",
       "samples": [
         {
@@ -1127,7 +1314,184 @@ window.MORII = {
         }
       ],
       "reviews": [],
-      "albumUrl": "https://drive.google.com/drive/folders/1QUl9wMPW7MRlwCwUCAz7K3a-p22JC5jQ"
+      "albumUrl": "https://drive.google.com/drive/folders/1QUl9wMPW7MRlwCwUCAz7K3a-p22JC5jQ",
+      "prices": {
+        "oneDay": 250,
+        "twoDays": 420,
+        "threeDays": 550,
+        "extraDay": 110
+      },
+      "popularityRank": 5
+    },
+    {
+      "id": "ixus-80",
+      "name": "Canon IXUS 80 IS",
+      "family": "IXUS",
+      "image": "assets/ixus-80.jpg",
+      "color": "#e8e4dc",
+      "note": "",
+      "source": "https://global.canon/zh/c-museum/product/dcc554.html",
+      "samples": [
+        {
+          "src": "assets/gallery/ixus-80/332a80348260c6ee.webp",
+          "thumbnail": "assets/gallery/ixus-80/332a80348260c6ee-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXUS 80 IS ภาพที่ 1",
+          "caption": "ภาพที่ 1"
+        },
+        {
+          "src": "assets/gallery/ixus-80/c1b84969d31aa0d5.webp",
+          "thumbnail": "assets/gallery/ixus-80/c1b84969d31aa0d5-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXUS 80 IS ภาพที่ 2",
+          "caption": "ภาพที่ 2"
+        },
+        {
+          "src": "assets/gallery/ixus-80/a5a4e75c2407fc40.webp",
+          "thumbnail": "assets/gallery/ixus-80/a5a4e75c2407fc40-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXUS 80 IS ภาพที่ 3",
+          "caption": "ภาพที่ 3"
+        },
+        {
+          "src": "assets/gallery/ixus-80/01bc814ddf5ce1e5.webp",
+          "thumbnail": "assets/gallery/ixus-80/01bc814ddf5ce1e5-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXUS 80 IS ภาพที่ 4",
+          "caption": "ภาพที่ 4"
+        },
+        {
+          "src": "assets/gallery/ixus-80/02024fb06048f380.webp",
+          "thumbnail": "assets/gallery/ixus-80/02024fb06048f380-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXUS 80 IS ภาพที่ 5",
+          "caption": "ภาพที่ 5"
+        },
+        {
+          "src": "assets/gallery/ixus-80/72426afc824fd974.webp",
+          "thumbnail": "assets/gallery/ixus-80/72426afc824fd974-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXUS 80 IS ภาพที่ 6",
+          "caption": "ภาพที่ 6"
+        },
+        {
+          "src": "assets/gallery/ixus-80/b92302164b989c37.webp",
+          "thumbnail": "assets/gallery/ixus-80/b92302164b989c37-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXUS 80 IS ภาพที่ 7",
+          "caption": "ภาพที่ 7"
+        },
+        {
+          "src": "assets/gallery/ixus-80/11e261f46654bc22.webp",
+          "thumbnail": "assets/gallery/ixus-80/11e261f46654bc22-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXUS 80 IS ภาพที่ 8",
+          "caption": "ภาพที่ 8"
+        },
+        {
+          "src": "assets/gallery/ixus-80/b7a72996ebacc505.webp",
+          "thumbnail": "assets/gallery/ixus-80/b7a72996ebacc505-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXUS 80 IS ภาพที่ 9",
+          "caption": "ภาพที่ 9"
+        },
+        {
+          "src": "assets/gallery/ixus-80/73a1f36b55501553.webp",
+          "thumbnail": "assets/gallery/ixus-80/73a1f36b55501553-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXUS 80 IS ภาพที่ 10",
+          "caption": "ภาพที่ 10"
+        },
+        {
+          "src": "assets/gallery/ixus-80/6700468db1a1c931.webp",
+          "thumbnail": "assets/gallery/ixus-80/6700468db1a1c931-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXUS 80 IS ภาพที่ 11",
+          "caption": "ภาพที่ 11"
+        },
+        {
+          "src": "assets/gallery/ixus-80/6ecfa904f1ff259c.webp",
+          "thumbnail": "assets/gallery/ixus-80/6ecfa904f1ff259c-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXUS 80 IS ภาพที่ 12",
+          "caption": "ภาพที่ 12"
+        },
+        {
+          "src": "assets/gallery/ixus-80/c7582036903b11a5.webp",
+          "thumbnail": "assets/gallery/ixus-80/c7582036903b11a5-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXUS 80 IS ภาพที่ 13",
+          "caption": "ภาพที่ 13"
+        },
+        {
+          "src": "assets/gallery/ixus-80/5533e232a206c1d4.webp",
+          "thumbnail": "assets/gallery/ixus-80/5533e232a206c1d4-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXUS 80 IS ภาพที่ 14",
+          "caption": "ภาพที่ 14"
+        },
+        {
+          "src": "assets/gallery/ixus-80/c7966d400aab3eb0.webp",
+          "thumbnail": "assets/gallery/ixus-80/c7966d400aab3eb0-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXUS 80 IS ภาพที่ 15",
+          "caption": "ภาพที่ 15"
+        },
+        {
+          "src": "assets/gallery/ixus-80/dc2988c6802eca73.webp",
+          "thumbnail": "assets/gallery/ixus-80/dc2988c6802eca73-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXUS 80 IS ภาพที่ 16",
+          "caption": "ภาพที่ 16"
+        },
+        {
+          "src": "assets/gallery/ixus-80/c88b13210d9f8539.webp",
+          "thumbnail": "assets/gallery/ixus-80/c88b13210d9f8539-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXUS 80 IS ภาพที่ 17",
+          "caption": "ภาพที่ 17"
+        },
+        {
+          "src": "assets/gallery/ixus-80/8290652a191f3830.webp",
+          "thumbnail": "assets/gallery/ixus-80/8290652a191f3830-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXUS 80 IS ภาพที่ 18",
+          "caption": "ภาพที่ 18"
+        },
+        {
+          "src": "assets/gallery/ixus-80/b4f8f3bdeb72c6b4.webp",
+          "thumbnail": "assets/gallery/ixus-80/b4f8f3bdeb72c6b4-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXUS 80 IS ภาพที่ 19",
+          "caption": "ภาพที่ 19"
+        },
+        {
+          "src": "assets/gallery/ixus-80/2882b0a9d9c56b9d.webp",
+          "thumbnail": "assets/gallery/ixus-80/2882b0a9d9c56b9d-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXUS 80 IS ภาพที่ 20",
+          "caption": "ภาพที่ 20"
+        },
+        {
+          "src": "assets/gallery/ixus-80/f4759e14bf2d6ece.webp",
+          "thumbnail": "assets/gallery/ixus-80/f4759e14bf2d6ece-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXUS 80 IS ภาพที่ 21",
+          "caption": "ภาพที่ 21"
+        },
+        {
+          "src": "assets/gallery/ixus-80/3a2b0b95e6681a0e.webp",
+          "thumbnail": "assets/gallery/ixus-80/3a2b0b95e6681a0e-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXUS 80 IS ภาพที่ 22",
+          "caption": "ภาพที่ 22"
+        },
+        {
+          "src": "assets/gallery/ixus-80/43a3fb2cf9618eb2.webp",
+          "thumbnail": "assets/gallery/ixus-80/43a3fb2cf9618eb2-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXUS 80 IS ภาพที่ 23",
+          "caption": "ภาพที่ 23"
+        },
+        {
+          "src": "assets/gallery/ixus-80/8d798533cb5d2fa8.webp",
+          "thumbnail": "assets/gallery/ixus-80/8d798533cb5d2fa8-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXUS 80 IS ภาพที่ 24",
+          "caption": "ภาพที่ 24"
+        },
+        {
+          "src": "assets/gallery/ixus-80/d155d1bb70f71a1a.webp",
+          "thumbnail": "assets/gallery/ixus-80/d155d1bb70f71a1a-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXUS 80 IS ภาพที่ 25",
+          "caption": "ภาพที่ 25"
+        }
+      ],
+      "reviews": [],
+      "albumUrl": "https://drive.google.com/drive/folders/1ucwHNM2TbqXbn6qsDMjjV3ugqR6GA04b",
+      "prices": {
+        "oneDay": 200,
+        "twoDays": 340,
+        "threeDays": 450,
+        "extraDay": 100
+      },
+      "popularityRank": 3
     },
     {
       "id": "ixus-95",
@@ -1135,7 +1499,7 @@ window.MORII = {
       "family": "IXUS",
       "image": "assets/ixus-95.jpg",
       "color": "#e4ebe6",
-      "note": "อีกหนึ่งกล้องสำหรับวันของเธอ",
+      "note": "",
       "source": "https://global.canon/zh/c-museum/product/dcc570.html",
       "samples": [
         {
@@ -1335,10 +1699,47 @@ window.MORII = {
           "thumbnail": "assets/gallery/ixus-95/ef730417f48aab14-thumb.webp",
           "alt": "ภาพจากกล้อง Canon IXUS 95 IS ภาพที่ 33",
           "caption": "ภาพที่ 33"
+        },
+        {
+          "src": "assets/gallery/ixus-95/78a16f8c73c78802.webp",
+          "thumbnail": "assets/gallery/ixus-95/78a16f8c73c78802-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXUS 95 IS ภาพที่ 34",
+          "caption": "ภาพที่ 34"
+        },
+        {
+          "src": "assets/gallery/ixus-95/e846f5375c525671.webp",
+          "thumbnail": "assets/gallery/ixus-95/e846f5375c525671-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXUS 95 IS ภาพที่ 35",
+          "caption": "ภาพที่ 35"
+        },
+        {
+          "src": "assets/gallery/ixus-95/84f9698f3f3bb35a.webp",
+          "thumbnail": "assets/gallery/ixus-95/84f9698f3f3bb35a-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXUS 95 IS ภาพที่ 36",
+          "caption": "ภาพที่ 36"
+        },
+        {
+          "src": "assets/gallery/ixus-95/6a32330fa44b0060.webp",
+          "thumbnail": "assets/gallery/ixus-95/6a32330fa44b0060-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXUS 95 IS ภาพที่ 37",
+          "caption": "ภาพที่ 37"
+        },
+        {
+          "src": "assets/gallery/ixus-95/d3857fdb340d112b.webp",
+          "thumbnail": "assets/gallery/ixus-95/d3857fdb340d112b-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXUS 95 IS ภาพที่ 38",
+          "caption": "ภาพที่ 38"
         }
       ],
       "reviews": [],
-      "albumUrl": "https://drive.google.com/drive/folders/1-Bsk9fWvcZHbsQO-KpxMOKQNfUOvct6T"
+      "albumUrl": "https://drive.google.com/drive/folders/1-Bsk9fWvcZHbsQO-KpxMOKQNfUOvct6T",
+      "prices": {
+        "oneDay": 190,
+        "twoDays": 320,
+        "threeDays": 440,
+        "extraDay": 100
+      },
+      "popularityRank": 8
     },
     {
       "id": "ixus-105",
@@ -1346,7 +1747,7 @@ window.MORII = {
       "family": "IXUS",
       "image": "assets/ixus-105.jpg",
       "color": "#f0e3e6",
-      "note": "พกความสุขกลับมาเป็นภาพถ่าย",
+      "note": "",
       "source": "https://global.canon/zh/c-museum/product/dcc589.html",
       "samples": [
         {
@@ -1564,10 +1965,67 @@ window.MORII = {
           "thumbnail": "assets/gallery/ixus-105/bb7d341695127518-thumb.webp",
           "alt": "ภาพจากกล้อง Canon IXUS 105 ภาพที่ 36",
           "caption": "ภาพที่ 36"
+        },
+        {
+          "src": "assets/gallery/ixus-105/11eb5f927c0bc08a.webp",
+          "thumbnail": "assets/gallery/ixus-105/11eb5f927c0bc08a-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXUS 105 ภาพที่ 37",
+          "caption": "ภาพที่ 37"
+        },
+        {
+          "src": "assets/gallery/ixus-105/57a02a2142d30fc6.webp",
+          "thumbnail": "assets/gallery/ixus-105/57a02a2142d30fc6-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXUS 105 ภาพที่ 38",
+          "caption": "ภาพที่ 38"
+        },
+        {
+          "src": "assets/gallery/ixus-105/a6d35ac344931086.webp",
+          "thumbnail": "assets/gallery/ixus-105/a6d35ac344931086-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXUS 105 ภาพที่ 39",
+          "caption": "ภาพที่ 39"
+        },
+        {
+          "src": "assets/gallery/ixus-105/f1608e98017e4248.webp",
+          "thumbnail": "assets/gallery/ixus-105/f1608e98017e4248-thumb.webp",
+          "alt": "ภาพจากกล้อง Canon IXUS 105 ภาพที่ 40",
+          "caption": "ภาพที่ 40"
         }
       ],
       "reviews": [],
-      "albumUrl": "https://drive.google.com/drive/folders/1-LheqLR7mgOOkB6cZLonoo-CPPuT2rSj"
+      "albumUrl": "https://drive.google.com/drive/folders/1-LheqLR7mgOOkB6cZLonoo-CPPuT2rSj",
+      "prices": {
+        "oneDay": 200,
+        "twoDays": 340,
+        "threeDays": 450,
+        "extraDay": 100
+      },
+      "popularityRank": 2
+    },
+    {
+      "id": "instax-mini-12",
+      "name": "Instax mini 12",
+      "brand": "FUJIFILM",
+      "family": "INSTAX",
+      "image": "assets/instax-mini-12.png",
+      "color": "#efe2e7",
+      "note": "",
+      "source": "https://www.instax.com/mini_12/en/spec/",
+      "samples": [],
+      "reviews": [],
+      "albumUrl": "",
+      "prices": {
+        "oneDay": 150,
+        "twoDays": 230,
+        "threeDays": 290,
+        "extraDay": 50
+      },
+      "popularityRank": 10,
+      "film": {
+        "name": "ฟิล์มโพลารอยด์",
+        "quantity": 10,
+        "price": 300,
+        "image": "assets/instax-mini-film.png"
+      }
     }
   ]
 };

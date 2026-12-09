@@ -42,7 +42,7 @@
       const [settings, cameras] = await Promise.all([
         read('morii_settings', { select: 'name,preview,contacts,queue,album_url', id: 'eq.true', limit: '1' }),
         read('morii_cameras', {
-          select: 'id,name,family,image,color,note,source,album_url,morii_photos(id,kind,src,thumbnail,alt,caption,credit,sort_order)',
+          select: 'id,name,brand,family,image,color,note,source,album_url,prices,popularityRank:popularity_rank,film,morii_photos(id,kind,src,thumbnail,alt,caption,credit,sort_order)',
           is_published: 'eq.true',
           order: 'sort_order.asc,id.asc',
           'morii_photos.order': 'sort_order.asc,id.asc'

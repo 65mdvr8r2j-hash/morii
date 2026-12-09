@@ -12,8 +12,9 @@ Vercel will serve the website and existing image files. Supabase stores shop lin
 ## 2. Create tables and import the catalog
 
 1. In **SQL Editor**, start a new query and paste the full contents of `supabase/migrations/202610170001_catalog.sql`. Run it **once** in the new project. It creates three tables, indexes, grants, and Row Level Security (RLS) policies in one transaction.
-2. Start another query, paste the full contents of `supabase/seed.sql`, and run it. It imports all 9 camera models, 239 photos, and the current shop links. Repeating the seed skips existing IDs and preserves owner edits.
-3. Confirm the import:
+2. Run `supabase/migrations/20261209132324_catalog_rental_details.sql` to add rental details and the new catalog entries. Existing installations only need this migration.
+3. For a fresh installation, start another query, paste the full contents of `supabase/seed.sql`, and run it. It imports all 11 camera models, 297 photos, and the current shop links. Repeating the seed skips existing IDs and preserves owner edits.
+4. Confirm the import:
 
 ```sql
 select 'settings' as collection, count(*) from public.morii_settings
@@ -23,17 +24,17 @@ union all
 select 'photos', count(*) from public.morii_photos;
 ```
 
-Expected initial counts: **settings = 1, cameras = 9, photos = 239**.
+Expected initial counts: **settings = 1, cameras = 11, photos = 297**.
 
-4. Run `supabase/verify.sql` in SQL Editor. It creates test rows, checks reads and blocked writes as both the `anon` and `authenticated` roles, and rolls back. Successful completion confirms that published content is readable and draft models/photos are hidden. The final `ROLLBACK` removes all test records. If a check fails, run `ROLLBACK;` before investigating.
-5. Open **Table Editor** and confirm RLS is enabled on all three `morii_` tables. Keep RLS enabled. Visitors have read access only; editing happens through the owner dashboard.
+5. Run `supabase/verify.sql` in SQL Editor. It creates test rows, checks reads and blocked writes as both the `anon` and `authenticated` roles, and rolls back. Successful completion confirms that published content is readable and draft models/photos are hidden. The final `ROLLBACK` removes all test records. If a check fails, run `ROLLBACK;` before investigating.
+6. Open **Table Editor** and confirm RLS is enabled on all three `morii_` tables. Keep RLS enabled. Visitors have read access only; editing happens through the owner dashboard.
 
 This SQL Editor workflow is for initial manual setup. If you later adopt Supabase CLI migrations, reconcile this already-applied migration with CLI history before using `db push`; do not blindly replay it.
 
 ## 3. Get the public connection values
 
 1. Open the project's **Connect** dialog and copy its URL, for example `https://abcdefgh.supabase.co`.
-2. Copy the **publishable key**, starting with `sb_publishable_`. Keys can also be managed under **Settings → API Keys**.
+2. Copy the **publishable key**, starting with `sb_publishable_`. Keys can also be managed under **Settings â†’ API Keys**.
 3. Use the project origin, rather than a Postgres connection string, dashboard URL, or `/rest/v1` URL.
 
 The browser uses the publishable key to read Supabase's REST API. The key is public by design; grants and RLS enforce access. No secret key, service-role key, or DB password is needed. The build rejects privileged keys and requires the current publishable-key format. Supabase Auth redirect URLs are not needed because the site has no customer login.
@@ -120,7 +121,11 @@ If you change contact or queue links, update the matching fallback links in `ind
 | --- | --- |
 | `id` | Stable lowercase ID such as `ixy-930`; keep existing IDs for shared links |
 | `name` | Display name |
-| `family` | `IXY` or `IXUS`, matching the current filters |
+| `brand` | Brand shown in the detail view |
+| `prices` | JSON object with oneDay, twoDays, threeDays, and extraDay rental amounts in baht |
+| `popularity_rank` | Positive integer used for popularity sorting |
+| `film` | Optional object with name, quantity, price, and image for the film offer |
+| `family` | `IXY`, `IXUS`, or `INSTAX`, matching the current filters |
 | `image` | Existing `assets/...` path or public HTTPS camera image URL |
 | `color` | Six-digit hex color such as `#ede6ee` |
 | `note` | Card and detail description |
@@ -129,7 +134,7 @@ If you change contact or queue links, update the matching fallback links in `ind
 | `sort_order` | Smaller numbers appear first; IDs break ties |
 | `is_published` | `true` shows the model; `false` hides it |
 
-Use **Insert row** to add a model. For a new camera family beyond IXY/IXUS, update both the schema constraint and website filter buttons.
+Use **Insert row** to add a model. For a new camera family beyond IXY/IXUS/INSTAX, update both the schema constraint and website filter buttons.
 
 ### `morii_photos`
 
@@ -162,7 +167,7 @@ Reference: [public asset URLs](https://supabase.com/docs/guides/storage/serving/
 
 ## 8. Connect your domain (optional)
 
-1. Open **Vercel → Project → Settings → Domains** and add the domain you own.
+1. Open **Vercel â†’ Project â†’ Settings â†’ Domains** and add the domain you own.
 2. At the domain provider, add the DNS records Vercel displays for this project.
 3. Wait for Vercel to confirm DNS and HTTPS, then test your domain.
 4. Optionally add `<meta property="og:url" content="https://YOUR-DOMAIN">` to `index.html` and push the code.

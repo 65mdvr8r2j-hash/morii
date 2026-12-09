@@ -5,7 +5,7 @@
   $('#year').textContent = new Date().getFullYear();
   $('#catalog-state').hidden = false;
   $('#catalog-state-message').textContent = 'กำลังโหลดรายการกล้อง…';
-  $$('.catalog-toolbar button, .catalog-toolbar input').forEach(el => { el.disabled = true; });
+  $$('.catalog-toolbar :is(button, input, select)').forEach(el => { el.disabled = true; });
   let data;
   try {
     data = await window.MoriiData.load(window.MORII_CONFIG, window.MORII);
@@ -19,7 +19,7 @@
   }
   $('#catalog-state').hidden = true;
   $('#camera-grid').setAttribute('aria-busy', 'false');
-  $$('.catalog-toolbar button, .catalog-toolbar input').forEach(el => { el.disabled = false; });
+  $$('.catalog-toolbar :is(button, input, select)').forEach(el => { el.disabled = false; });
   const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
   const safeLink = value => {
@@ -73,7 +73,6 @@
   });
   if (safeLink(data.albumUrl)) setExternal($('#shop-album'), safeLink(data.albumUrl));
   $('#draft-note').hidden = !data.preview;
-  $('#year').textContent = new Date().getFullYear();
   $('#catalog-total').textContent = `${cameras.length} รุ่นให้เลือก`;
 
   function showNotice(title, description) {
@@ -96,12 +95,56 @@
   }
   configureContacts();
 
+  const money = new Intl.NumberFormat('th-TH', { maximumFractionDigits: 2 });
+  const rentalPrice = value => typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : null;
+  const priceFields = [['oneDay', '1 วัน'], ['twoDays', '2 วัน'], ['threeDays', '3 วัน'], ['extraDay', 'วันถัดไป']];
+  function cardPrice(prices) {
+    const value = rentalPrice(prices?.oneDay);
+    if (value === null) return '<div class="camera-pricing camera-pricing-pending">สอบถามราคาเช่า</div>';
+    return `<div class="camera-pricing"><span>เริ่มต้น</span><strong>฿${money.format(value)}</strong><span>/ 1 วัน</span></div>`;
+  }
+  function renderRentalPricing(camera) {
+    const hasPrices = priceFields.some(([key]) => rentalPrice(camera.prices?.[key]) !== null);
+    $('#rental-pricing').hidden = !hasPrices;
+    $('#rental-price-pending').hidden = hasPrices;
+    $('#rental-price-note').hidden = !hasPrices;
+    $('#rental-pricing').innerHTML = hasPrices ? priceFields.map(([key, label]) => {
+      const value = rentalPrice(camera.prices?.[key]);
+      const extra = key === 'extraDay';
+      const amount = value === null ? 'สอบถามร้าน' : `${extra ? '+ ' : ''}${money.format(value)} บาท${extra ? ' / วัน' : ''}`;
+      return `<div class="rental-price-row${extra ? ' rental-price-extra' : ''}"><dt>${label}</dt><dd${value === null ? ' class="price-unavailable"' : ''}>${amount}</dd></div>`;
+    }).join('') : '';
+  }
+
+  function orderedCameras(items, mode) {
+    const ordered = [...items];
+    if (mode === 'name') return ordered.sort((a, b) => a.name.localeCompare(b.name, 'th', { numeric: true }));
+    if (mode === 'price-asc' || mode === 'price-desc') return ordered.sort((a, b) => {
+      const first = rentalPrice(a.prices?.oneDay);
+      const second = rentalPrice(b.prices?.oneDay);
+      if (first === null) return second === null ? 0 : 1;
+      if (second === null) return -1;
+      return (mode === 'price-desc' ? -1 : 1) * (first - second);
+    });
+    if (mode === 'popular') return ordered.sort((a, b) => {
+      const rank = c => Number.isFinite(c.popularityRank) && c.popularityRank > 0 ? c.popularityRank : Infinity;
+      const first = rank(a), second = rank(b);
+      return first === second ? 0 : first - second;
+    });
+    return ordered;
+  }
+
   function renderCameras() {
     const query = $('#camera-search').value.trim().toLowerCase().replace(/\s+/g,'');
-    const visible = cameras.filter(c => (filter === 'all' || c.family === filter) && c.name.toLowerCase().replace(/\s+/g,'').includes(query));
-    $('#camera-grid').innerHTML = visible.map(c => `<article class="camera-card"><button class="camera-open" type="button" data-camera="${escape(c.id)}" aria-haspopup="dialog" aria-label="ดูภาพและรายละเอียด ${escape(c.name)}"><div class="camera-picture" style="background:${escape(c.color)}"><span class="camera-series">${escape(c.family)} SERIES</span><img src="${escape(safeImage(c.image))}" alt="${escape(c.name)} ภาพประกอบรุ่นจากผู้ผลิต" width="400" height="300" loading="lazy"><span class="camera-open-arrow">${icon('external')}</span></div><div class="camera-meta"><h3>${escape(c.name)}</h3><p>${escape(c.note)}</p><div class="camera-bottom"><span>${icon('image')}ภาพ &amp; รีวิว</span><span class="card-cta">ดูรายละเอียด${icon('arrow')}</span></div></div></button></article>`).join('');
+    const sort = $('#camera-sort');
+    const matches = cameras.filter(c => (filter === 'all' || c.family === filter) && c.name.toLowerCase().replace(/\s+/g,'').includes(query));
+    const visible = orderedCameras(matches, sort.value);
+    $('#sort-note').hidden = sort.value !== 'popular' || matches.length === 0 || matches.some(c => Number.isFinite(c.popularityRank) && c.popularityRank > 0);
+    if ($('#sort-note').hidden) sort.removeAttribute('aria-describedby');
+    else sort.setAttribute('aria-describedby', 'sort-note');
+    $('#camera-grid').innerHTML = visible.map(c => `<article class="camera-card"><button class="camera-open" type="button" data-camera="${escape(c.id)}" aria-haspopup="dialog" aria-label="ดูภาพและรายละเอียด ${escape(c.name)}"><div class="camera-picture" style="background:${escape(c.color)}"><span class="camera-series">${escape(c.family)} SERIES</span><img src="${escape(safeImage(c.image))}" alt="${escape(c.name)} ภาพประกอบรุ่นจากผู้ผลิต" width="400" height="300" loading="lazy"><span class="camera-open-arrow">${icon('external')}</span></div><div class="camera-meta"><h3>${escape(c.name)}</h3>${c.note ? `<p>${escape(c.note)}</p>` : ''}${cardPrice(c.prices)}<div class="camera-bottom"><span>${icon('image')}ภาพ &amp; รีวิว</span><span class="card-cta">ดูรายละเอียด${icon('arrow')}</span></div></div></button></article>`).join('');
     $('#no-results').hidden = visible.length > 0;
-    $('#search-status').textContent = `พบกล้อง ${visible.length} รุ่น`;
+    $('#search-status').textContent = `พบกล้อง ${visible.length} รุ่น · ${sort.selectedOptions[0].textContent}`;
     fallbackImages($('#camera-grid'));
     $$('[data-camera]').forEach(button => button.addEventListener('click', () => {
       returnFocus = button;
@@ -116,6 +159,7 @@
     renderCameras();
   }));
   $('#camera-search').addEventListener('input', renderCameras);
+  $('#camera-sort').addEventListener('change', renderCameras);
   $('#reset-search').addEventListener('click', () => {
     $('#camera-search').value=''; filter='all';
     $$('.filter').forEach(b => { b.classList.toggle('active',b.dataset.filter==='all');b.setAttribute('aria-pressed',String(b.dataset.filter==='all')); });
@@ -132,9 +176,18 @@
     $('#detail-image').alt = `${camera.name} ภาพประกอบรุ่นจากผู้ผลิต`;
     delete $('#detail-image').dataset.fallback;
     $('#detail-product').style.background = camera.color;
-    $('#detail-family').textContent = `CANON · ${camera.family} SERIES`;
+    $('#detail-family').textContent = `${camera.brand || 'CANON'} · ${camera.family} SERIES`;
     $('#detail-title').textContent = camera.name;
     $('#detail-note').textContent = camera.note;
+    $('#detail-note').hidden = !camera.note;
+    renderRentalPricing(camera);
+    const film = camera.film;
+    $('#film-addon').hidden = !film;
+    if (film) {
+      $('#film-image').src = safeImage(film.image);
+      $('#film-title').textContent = film.name;
+      $('#film-price').textContent = `${film.quantity} แผ่น ${money.format(film.price)} ฿`;
+    }
     $('#tab-samples').textContent = `ภาพจากกล้อง (${camera.samples?.length || 0})`;
     $('#tab-reviews').textContent = `รีวิวลูกค้า (${camera.reviews?.length || 0})`;
     $('#tab-reviews').hidden = !camera.reviews?.length;
